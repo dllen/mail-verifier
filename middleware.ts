@@ -22,6 +22,7 @@ export default auth(req => {
     '/api/auth', // NextAuth API routes
     '/api/health', // Health check endpoint
     '/api/register', // User registration endpoint
+    '/api/verify', // Email verification endpoint
     '/api/stripe/webhook', // Stripe webhook endpoint
   ];
 

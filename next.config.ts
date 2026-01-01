@@ -15,7 +15,11 @@ const nextConfig: NextConfig = {
   // Webpack configuration
   webpack: (config, { isServer }) => {
     if (isServer) {
-      config.externals = [...(config.externals || []), 'better-sqlite3'];
+      config.externals = [
+        ...(config.externals || []),
+        'better-sqlite3',
+        { 'cloudflare:sockets': 'commonjs cloudflare:sockets' },
+      ];
     }
 
     // Fix for Cloudflare Workers: exclude Node.js built-in modules
